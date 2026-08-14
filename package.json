@@ -7,10 +7,19 @@
     "apps/*",
     "packages/*"
   ],
-  "scripts": {},
+  "scripts": {
+    "dev:auth": "npm run dev -w auth-service",
+    "dev:gateway": "npm run dev -w api-gateway",
+    "db:migrate": "tsx scripts/db_migrate.ts"
+  },
   "keywords": [],
   "devDependencies": {
     "tsx": "^4.23.12",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "shared": "^1.0.0"
   }
 }
