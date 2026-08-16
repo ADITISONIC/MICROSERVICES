@@ -11,9 +11,12 @@
     "dev:auth": "npm run dev -w auth-service",
     "dev:gateway": "npm run dev -w api-gateway",
     "dev:media":"npm run dev -w media-service",
+    "dev:workflow":"npm run dev -w workflow-service",
     "dev:task":"npm run dev -w task-service",
-    "db:migrate": "tsx scripts/db_migrate.ts"
-    "kafka:up" : "docker compose -f"
+    "db:migrate": "tsx scripts/db_migrate.ts",
+    "kafka:up" : "docker compose -f docker/docker-compose.yml up -d",
+    "kafka:down":"docker compose -f docker/docker-compose.yml down",
+    "kafka:logs":"docker compose -f docker/docker-compose.yml logs -f kafka"
   },
   "keywords": [],
   "devDependencies": {

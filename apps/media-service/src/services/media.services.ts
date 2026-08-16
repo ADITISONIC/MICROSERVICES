@@ -2,6 +2,7 @@ import { AppError } from "shared";
 import * as attachmentRepo from '../repositories/media.repositories'
 import { uploadedBuffer } from "../utils/storage";
 import { convertToPublicMediaAttachment } from "../utils/media.utils";
+import { publishAttachmentEvent } from "../kafka";
 
 async function assertTaskAccess(
     taskId:string,
@@ -38,6 +39,7 @@ export async function uploadAttachment(input:{
         publicId : uploaded.publicId,
         uploadedBy: input.userId
     })
+    await publishAttachmentEvent(input.taskId,input.userId)
     return convertToPublicMediaAttachment(attachment)
 }
 

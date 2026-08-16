@@ -8,3 +8,11 @@ export {validateBody} from './validation/validateBody'
 export type {UserRole,JwtPayLoad} from './auth/types'
 export {signToken,verifyToken} from './auth/jwt'
 export {requireGatewaySecret} from './auth/gatewayAuth'
+export {TOPICS} from './kafka/topics'
+export {createKafkaClient} from './kafka/client'
+export {createProducer,publishJson,publishJsonSafe} from './kafka/producer'
+export {createConsumer} from './kafka/consumer'
+
+
+
+

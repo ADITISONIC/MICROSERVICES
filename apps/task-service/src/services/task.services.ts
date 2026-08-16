@@ -2,6 +2,7 @@ import { CreateTaskInput } from "../schemas/task.schemas";
 import * as taskRepo from '../repositories/task.repository'
 import {convertToPublicTask} from "../utils/task.util"
 import { AppError } from "shared";
+import { publishTaskEvent } from "../kafka";
 
 
 export async function createTask(input:CreateTaskInput,userId:string){
@@ -9,6 +10,7 @@ export async function createTask(input:CreateTaskInput,userId:string){
         title:input.title,
         createdBy:userId
     })
+    await publishTaskEvent(newlyCreatedTask.id,userId)
     return convertToPublicTask(newlyCreatedTask)
 }
 

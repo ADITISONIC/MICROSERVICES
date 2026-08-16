@@ -3,6 +3,7 @@ import express from "express";
 import { resolve } from "node:path";
 import { AppError, errorHandler, httpLogger, logger, requireGatewaySecret, successResponse } from "shared";
 import attachmentRoutes from './routers/media.routes'
+import { initKafka } from "./kafka";
 
 config({path:resolve(process.cwd(),'.env')})
 config({path:resolve(process.cwd(),'../../.env')})
@@ -25,6 +26,13 @@ app.use((_req,_res,next)=>{
 
 app.use(errorHandler)
 
-app.listen(PORT,()=>{
-    logger.info(`Media service it now running on port ${PORT}`)
-})
+async function initStartUp(){
+    try {
+        await initKafka()
+    } catch (error) {
+        logger.error({error}, "kafka producer init failed")
+    }
+    app.listen(PORT, () => {
+      logger.info(`Media service it now running on port ${PORT}`);
+    });
+}
