@@ -24,6 +24,7 @@ const TASK_SERVICE_URL =
   process.env.TASK_SERVICE_URL || "http://localhost:3002";
 const MEDIA_SERVICE_URL =
   process.env.MEDIA_SERVICE_URL || "http://localhost:3003";
+const WORKFLOW_SERVICE_URL = process.env.WORKFLOW_SERVICE_URL|| "http://localhost:3004"
 
 const app = express();
 
@@ -62,6 +63,11 @@ const mediaProxy = createProxyMiddleware({
   changeOrigin : true,
   pathRewrite : (path)=>`/tasks${path}`
 })
+const workflowProxy = createProxyMiddleware({
+  target: WORKFLOW_SERVICE_URL,
+  changeOrigin: true,
+  pathRewrite: (path) => `/tasks${path}`,
+});
 
 app.use(
   "/tasks",
@@ -69,6 +75,9 @@ app.use(
   (req,res,next)=>{
     if(req.path.includes("/attachments")){
       return mediaProxy(req,res,next)
+    }
+    if(req.path.includes("/workflows")){
+      return workflowProxy(req,res,next)
     }
     return taskProxy(req,res,next)
   }

@@ -1,7 +1,9 @@
 import { config } from "dotenv";
 import { resolve } from "node:path";
 import express from "express";
-import { httpLogger,AppError,successResponse,errorHandler,logger } from "shared";
+import { httpLogger,AppError,successResponse,errorHandler,logger, requireGatewaySecret } from "shared";
+import { startKafka } from "./services/workflow.services";
+import workflowRoutes from './routes/workflow.routes'
 
 config({ path: resolve(process.cwd(), ".env") });
 config({ path: resolve(process.cwd(), "../../.env") });
@@ -17,15 +19,26 @@ app.get("/health", (_req, res) => {
   successResponse(res, { service: "task-service" });
 });
 
+app.use(requireGatewaySecret,workflowRoutes)
+
 app.use((_req, _res, next) => {
   next(new AppError("Route not found", 404));
 });
 
 app.use(errorHandler);
 
+async function initStart(){
+    try {
+        await startKafka()
+    } catch (error) {
+        logger.error({error},"kafka consumer init failed")
+    }
+     app.listen(PORT, () => {
+       logger.info(`Workflow service is now running on port ${PORT}`);
+     });
+}
 
-  app.listen(PORT, () => {
-    logger.info(`Workflow service is now running on port ${PORT}`);
-  });
+initStart()
+ 
 
 
